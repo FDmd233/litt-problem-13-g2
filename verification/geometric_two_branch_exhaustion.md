@@ -29,11 +29,11 @@ geometrically integral characteristic-zero
 plane octic. Hence $\operatorname{rank}M_s=2$
 generically.
 
-Put $q=-v/z$, $Y_*=q^3$, and
+Put $q=-v/z$, $`Y_*=q^3`$, and
 choose a primitive cube root $\omega\in\mathbb C$.
 For the section $s=\alpha+\beta w+\gamma w^2$
 define $L_j(x)=s(x,\omega^j q)$ after
-substituting $Y=Y_*$, $j=0,1,2$.
+substituting $`Y=Y_*`$, $j=0,1,2$.
 The exact identity
 
 ```math
@@ -44,13 +44,13 @@ The exact identity
 
 holds without imposing any specialization on
 $c,\lambda,e_1,e_2,e_3$.
-Its restriction to $Y=Y_*$ gives
+Its restriction to $`Y=Y_*`$ gives
 
 ```math
  Q_s(x,Y_*)=-(u-v)L_1(x)L_2(x),
 ```
 
-since $L_0(x)=(u-v)(x-Y_*)$.
+since $`L_0(x)=(u-v)(x-Y_*)`$.
 The symbolic script reconstructs $Q_s$ by
 exact polynomial division and proves **both**
 identities in the rational function field
@@ -92,7 +92,7 @@ a nonzero column of
 $\operatorname{adj}(M_s)$ gives
 its $L$-rational coordinates.
 Its two intersections with the
-$L$-rational line $Y=Y_*$ are
+$L$-rational line $`Y=Y_*`$ are
 
 ```math
  p_j=[-b_j:a_jY_*:a_j]\in\mathbb P^2(L),
