@@ -1,7 +1,7 @@
 name: Verify manuscript and certificates
 on:
   push:
-    branches: [main, 'research-revision/litt13-20261203']
+    branches: [main, 'research-revision/litt13-20261203', 'research-revision/formulas-20261203']
     paths:
       - 'Litt_Problem_13_G2_complete.tex'
       - 'output/pdf/Litt_Problem_13_G2.pdf'

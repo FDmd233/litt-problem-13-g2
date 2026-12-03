@@ -4,12 +4,12 @@ This repository contains the manuscript for the $G_2$ realization in Litt Proble
 
 The construction starts from an elliptic curve together with a shifted cyclic triple cover,
 
-$$
+```math
 E:\quad y^2=x^3+Ax+B,
 \qquad
 C:\quad w^3=y-c,
 \qquad c\ne 0.
-$$
+```
 
 For every parameter with $c\ne0$, $4A^3+27B^2\ne0$, and $4A^3+27(B-c^2)^2\ne0$, the cover gives a Prym threefold of polarization type $(1,1,3)$ and a normal theta surface with one simple elliptic singularity. Its intersection complex has Euler characteristic $7$ and full convolution Tannaka pair $(G_2,V_7)$. Section 8 proves the extension from general parameters by a simultaneous resolution and nearby cycles. The example $y^2=x^3+2$, $w^3=y-1$ is defined over $\mathbf Q$.
 
@@ -37,7 +37,7 @@ The [all-parameter specialization verification note](verification/specialization
 make
 ~~~
 
-The resulting PDF is written to `output/pdf/Litt_Problem_13_G2.pdf`. `SHA256SUMS.txt` records the checksums of the PDF and the complete TeX source. The complete TeX file is authoritative; historical files under `paper/parts/` are not the source for the current proof. [The build workflow](.github/workflows/build-audited-pdf.yml) rebuilds and checks the tracked PDF when the authoritative source changes.
+The resulting PDF is written to `output/pdf/Litt_Problem_13_G2.pdf`. `SHA256SUMS.txt` records the checksums of the PDF and the complete TeX source. The complete TeX file is authoritative. CI checks that the files under `paper/parts/`, in order, reproduce it byte for byte. [The build workflow](.github/workflows/build-audited-pdf.yml) rebuilds and checks the tracked PDF when the authoritative source changes.
 
 ## Releases
 
