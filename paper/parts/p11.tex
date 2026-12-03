@@ -14,7 +14,11 @@ Equation \eqref{eq:structural-pencil} identifies the line $u=v$ with
  Its members have divisor $D_x+D_{-x}+D_\kappa$ with
  $D_\kappa\in|\kappa|$.  For a general member of this pencil,
  $\pi_*D_{-x}$ and $\pi_*D_\kappa$ are reduced, disjoint line sections of the
- plane cubic $E$.  A
+ plane cubic $E$. Indeed, the reduced transverse condition for the line
+ section of $D_x$ holds on the generic normalized chart, and the involution
+ $x\mapsto -x$ transfers it to $D_{-x}$. The pencil members $w=q$ give the
+ horizontal lines $Y=q^3$; a general such line is transverse and avoids
+ the finitely many points of $\pi_*D_{-x}$. A
  degree-three subcycle using two points from the first section and one from
  the second cannot itself be a line section: a line through the first two
  points is the first line and cannot contain the third point.  The same
@@ -130,6 +134,26 @@ lies on exactly one geometric component.  Galois therefore fixes the
 component containing $y_+$ and, since there are exactly two components,
 also fixes the other.  Both components therefore descend to $k(\xi)$.
 \end{proof}
+
+\begin{remark}[The structural-pencil boundary]\label{rem:structural-pencil-correction}
+At geometric generic $x$, nonexceptional incidence above the
+structural pencil may contain isolated points but no curve
+components. Write $D_{-x}=p_1+p_2+p_3$. A moving trigonal divisor
+$D_\kappa(q)$ is cut out by $w=q$ and has norm the line
+$y=c+q^3$ on $E$. Overlap with $\pi_*D_{-x}$ forces
+$q^3=w(p_i)^3$ for some $i$, giving at most nine finite
+affine parameters; infinity and all further degeneracies
+form a finite set. Elsewhere the two norm triples are
+disjoint, and no mixed three-point subcycle can be a
+line section: two points on one original line already
+determine that line and exclude a third point on the other.
+Thus only the two complete triples, of classes $-x$ and
+$0$, remain. The incidence-to-section map has finite fibres,
+since a fixed degree-nine zero divisor has finitely many
+degree-three subdivisors. Hence no nonexceptional curve
+component can dominate $u=v$ or be contracted to an
+exceptional pencil parameter.
+\end{remark}
 
 \section{Spreading the generic splitting}\label{sec:spreading}
 

@@ -109,20 +109,28 @@ Set $\wh{\cN}_T=\operatorname{Bl}_{D_0}\cN_T$.
 
 This is a smooth proper family of surfaces.  To check the assertion at
 the centre, label the branch points after an \'etale base change.
-An additive local coordinate on the elliptic curve and cube-root
-coordinates at the ramification points put the relative norm equation
+Translate the relative formal logarithm of the elliptic curve to the
+three branch sections and absorb the ramification units into formal cube
+roots. In the completed local rings these coordinates put the relative
+norm equation
 in the form
 \[
  z_1^3+z_2^3+z_3^3=0
 \]
-over the base.  Indeed the three elliptic coordinates sum to zero at
-$D_0$, and the local ramification index is three at each point.
-The relative germ is therefore the product of the base with the cone
-over the Fermat plane cubic.  Blowing up its vertex gives a smooth
-family and commutes with passage to fibres.  Away from $D_0$ the norm
-fibres are smooth by \cref{prop:theta-resolution}; the relative norm
-fibre is flat, being an effective Cartier divisor in the smooth
-relative symmetric cube.  Thus it is smooth there as well.
+over the completed base. The translated logarithms add under the norm
+map, and the ramification index is three at each point. This is the
+completed local model of the relative cone over the Fermat plane cubic.
+Blowing up the vertex section in this model is smooth and commutes with
+passage to fibres; these properties descend from the completed local
+rings to the original family.  Away from $D_0$ the norm
+fibres are smooth by \cref{prop:theta-resolution}. The norm on each
+symmetric cube is surjective, since $C_t^{(3)}\to E_t^{(3)}$ and the Abel
+map $E_t^{(3)}\to\operatorname{Pic}^3(E_t)$ are surjective. The local
+norm equation therefore cuts out an effective Cartier divisor on each
+symmetric-cube fibre. The relative norm fibre is flat by the fibrewise
+Cartier criterion
+\cite[\href{https://stacks.math.columbia.edu/tag/062Y}{Tag 062Y}]{stacks-project},
+and is smooth away from $D_0$ by flatness and the smoothness of its fibres.
 
 The Abel map gives a projective morphism
 $\wh j:\wh{\cN}_T\to\cP_T$.  On each fibre it is birational onto $X_t$
@@ -151,13 +159,18 @@ nearby intersection complex is a direct summand of a semisimple object.
 For an abelian scheme in characteristic zero, nearby cycles preserve
 convolution, hypercohomology and character twists, and the specialization
 map on fundamental groups is an isomorphism.
-\cite[Lemma~14.1 and Section~14]{KraemerWeissauer2015} therefore gives
+Choose a character by generic vanishing on the closed fibre, so that the
+specialized intersection complex belongs to the corresponding good
+perverse category. With compatible fibre functors,
+\cite[Lemma~14.1 and Section~14]{KraemerWeissauer2015} then gives
 \[
  G(\IC_{X_b})\hookrightarrow G(\IC_{X_{\bar\eta}}).
 \]
 Here one may spread the curve and construction over a finitely generated
-subfield of $\CC$, use characteristic-zero \'etale nearby cycles, and
-then use comparison with complex sheaves.  Invariance under extension of
+subfield $k\subset\CC$ containing the data of the special fibre, use
+characteristic-zero \'etale nearby cycles, and use comparison with complex
+sheaves after embedding an algebraic closure of the generic function
+field into $\CC$ over $k$. Invariance under extension of
 algebraically closed fields
 \cite[Corollary~4.4]{JKLM2025} identifies the generic group with the
 group computed in \cref{cor:full-g2}.  The fibre functors in specialization

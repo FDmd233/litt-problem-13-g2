@@ -48,8 +48,8 @@ normalized chart:
  \qquad
  (u:v:z)=(3:5:1).
 \]
-Direct substitution verifies all four conditions of
-\cref{def:admissible-locus}: the fixed divisor is reduced; the three norm
+Direct substitution verifies all five conditions of
+\cref{def:admissible-locus}: $u-v\ne0$; the fixed divisor is reduced; the three norm
 lines cut transverse, pairwise disjoint sections away from the branch
 divisor; each residual point lifts to one simple zero; and both residual
 divisors lie in the smooth $h^0=1$ Abel locus.  Every coefficient,
@@ -60,13 +60,19 @@ For the passage to characteristic zero, enlarge the localization
 $R_0=\mathbf Z[1/N]$ from \cref{lem:residual-octic-integral}, without
 inverting $13$, so that the chart and all admissibility conditions spread
 out.  Work on the affine chart $v\ne0$.  The coordinate ring $A_0$ of a
-suitable affine open in the spread of $T_{\QQ}$ is a localization of
+suitable affine open in the mixed-characteristic normalized chart,
+chosen to contain the displayed point before shrinking in
+characteristic zero, is a localization of
 \[
  R_0[c,c^{-1},m,m^{-1},e_1,e_2,e_3]
 \]
 and hence is a unique factorization domain.  With
-$U_0=u/v$ and $Z_0=z/v$, clear denominators in $F_8(U_0,1,Z_0)$ and divide
-by its content.  The resulting primitive polynomial
+$U_0=u/v$ and $Z_0=z/v$, clear denominators by units at the displayed point.
+Invert its constant coefficient: the $v^8$ coefficient of $4F_8$ is
+$-6\equiv7\pmod{13}$ at the displayed parameter value, by
+\cref{app:residual-octic-certificate}; $4$ is a unit.
+The primitive equation therefore still vanishes at the displayed point.
+The resulting polynomial
 $f\in A_0[U_0,Z_0]$ is irreducible over $\operatorname{Frac}(A_0)$ by
 \cref{lem:residual-octic-integral,lem:normalized-function-field}; Gauss's
 lemma makes it irreducible in $A_0[U_0,Z_0]$.  Thus

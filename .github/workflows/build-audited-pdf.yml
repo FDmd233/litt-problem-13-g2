@@ -1,58 +1,50 @@
-name: Rebuild corrected manuscript PDF
+name: Verify manuscript and certificates
 on:
   push:
-    branches: [main]
+    branches: [main, 'research-revision/litt13-20261203']
     paths:
       - 'Litt_Problem_13_G2_complete.tex'
-      - 'Makefile'
-      - 'verification/source_hygiene.py'
+      - 'output/pdf/Litt_Problem_13_G2.pdf'
+      - 'SHA256SUMS.txt'
       - '.github/workflows/build-audited-pdf.yml'
+      - 'paper/parts/**'
+  pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: paper-pdf-main
-  cancel-in-progress: false
+  contents: read
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install TeX and PDF inspection tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify tracked files and exact certificates
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          python -m pip install 'sympy==1.14.0'
+          python verification/verify_residual_octic.py
+          python verification/verify_generic_factor_ordering.py
+      - name: Confirm split source matches the standalone source
+        run: cat paper/parts/p*.tex | cmp - Litt_Problem_13_G2_complete.tex
+      - name: Install LaTeX and PDF inspection tools
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science lmodern poppler-utils
-      - name: Check authoritative manuscript source
-        run: python3 verification/source_hygiene.py Litt_Problem_13_G2_complete.tex
-      - name: Rebuild PDF and checksums
-        run: make
-      - name: Verify final build and PDF text
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science lmodern poppler-utils
+      - name: Rebuild twice without modifying the tracked PDF
+        env:
+          SOURCE_DATE_EPOCH: '1796264416'
+          FORCE_SOURCE_DATE: '1'
         run: |
-          set -eu
-          test -s output/pdf/Litt_Problem_13_G2.pdf
-          if grep -E 'LaTeX Warning: There were undefined references|Citation .+ undefined|Reference .+ undefined|Undefined control sequence' build/Litt_Problem_13_G2_complete.log; then
-            echo 'FAIL: unresolved TeX reference or command'
-            exit 1
-          fi
-          pdfinfo output/pdf/Litt_Problem_13_G2.pdf | grep -E 'Pages:|Page size:|PDF version:'
-          pdftotext output/pdf/Litt_Problem_13_G2.pdf /tmp/authoritative-paper.txt
-          if grep -Ei 'as an AI language model|system prompt|developer instruction|assistant response|chain of thought' /tmp/authoritative-paper.txt; then
-            echo 'FAIL: unexpected conversation text in final PDF'
-            exit 1
-          fi
-          sha256sum --check SHA256SUMS.txt
-      - name: Upload auditable PDF artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: current-authoritative-paper
-          path: output/pdf/Litt_Problem_13_G2.pdf
-          if-no-files-found: error
-      - name: Synchronize tracked PDF and checksums
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/pdf/Litt_Problem_13_G2.pdf SHA256SUMS.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "Rebuild corrected manuscript PDF from authoritative TeX"
-            git push origin HEAD:main
-          fi
+          python verification/source_hygiene.py Litt_Problem_13_G2_complete.tex
+          for dir in build-a build-b; do
+            mkdir -p "$dir"
+            for pass in 1 2 3; do
+              pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$dir" -jobname=paper Litt_Problem_13_G2_complete.tex
+            done
+            ! grep -E 'Citation .+ undefined|Reference .+ undefined|There were undefined references|Undefined control sequence|Missing character:' "$dir/paper.log"
+          done
+          cmp build-a/paper.pdf build-b/paper.pdf
+          pdfinfo build-a/paper.pdf
+          git diff --exit-code -- Litt_Problem_13_G2_complete.tex SHA256SUMS.txt output/pdf/Litt_Problem_13_G2.pdf

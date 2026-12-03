@@ -170,22 +170,31 @@ projective relative section
  \vartheta:\cI_T^\dagger\longrightarrow
  \PP_T\bigl(p_*\mathcal O_{C_T}(3\kappa-D)\bigr).
 \]
-The factorization through the residual octic holds scheme-theoretically.
-Indeed, on the hyperplane $u=v$, \eqref{eq:structural-pencil} gives
+The structural determinant line requires separate treatment:
+on $u=v$ the identity \eqref{eq:structural-pencil} gives
 \[
  s=h(u+zw),\qquad
- \operatorname{div}(s)=D+D_{-x_T}+D_\kappa
- \quad(D_\kappa\in|\kappa|).
+ \operatorname{div}(s)=D+D_{-x_T}+D_\kappa,\quad
+ D_\kappa\in|\kappa|.
 \]
-The two residual Abel classes are therefore $-x_T$ and $0$.  This cannot
-occur on $\cI_T^\dagger$, where both residual classes lie in
-$X_T^{(1)}\cap X_{T,\mathrm{sm}/T}$.  Hence the pullback of $u-v=0$ is
-empty, and the pullback of $u-v$ is a unit in a local trivialization of the
-tautological line bundle.  Taking norms gives $(u-v)F_8=0$, so $F_8=0$ on
-$\cI_T^\dagger$, including nilpotent directions.  Thus $\vartheta$ factors
-through $\mathscr R_T$.  Set
+For a general pencil member the only residual Abel classes
+are $-x_T$ and $0$. Exceptional parameters may admit
+nontrivial repartitions; consequently the structural-line incidence
+can be nonempty even though its generic member contributes only
+the two excluded classes. Set
 \[
- \cI_T^{\mathrm{adm}}=\vartheta^{-1}(\mathscr G).
+ \cI_{T,\mathrm{res}}^\dagger
+  =\cI_T^\dagger\cap\vartheta^{-1}(u-v\ne0).
+\]
+Two residual norm line sections imply
+$\vartheta^*(\det M_s)=0$ scheme-theoretically.
+Since $\det M_s=(u-v)F_8$, dividing by the invertible
+$u-v$ yields $\vartheta^*F_8=0$ on this residual open,
+including nonreduced test schemes. Thus $\vartheta$ factors
+through $\mathscr R_T$ on this open. Define
+\[
+ \cI_T^{\mathrm{adm}}
+  =\cI_{T,\mathrm{res}}^\dagger\cap\vartheta^{-1}(\mathscr G).
 \]
 
 \begin{proposition}[Abel-incidence identification]
