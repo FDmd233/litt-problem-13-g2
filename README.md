@@ -1,6 +1,6 @@
 # A Realization of G2 for Litt Problem No. 13
 
-This repository contains the manuscript for the $G_2$ realization in Litt Problem No. 13.
+This repository contains the manuscript for the $`G_2`$ realization in Litt Problem No. 13.
 
 The construction starts from an elliptic curve together with a shifted cyclic triple cover,
 
@@ -11,7 +11,7 @@ C:\quad w^3=y-c,
 \qquad c\ne 0.
 ```
 
-For every parameter with $c\ne0$, $4A^3+27B^2\ne0$, and $4A^3+27(B-c^2)^2\ne0$, the cover gives a Prym threefold of polarization type $(1,1,3)$ and a normal theta surface with one simple elliptic singularity. Its intersection complex has Euler characteristic $7$ and full convolution Tannaka pair $(G_2,V_7)$. Section 8 proves the extension from general parameters by a simultaneous resolution and nearby cycles. The example $y^2=x^3+2$, $w^3=y-1$ is defined over $\mathbf Q$.
+For every parameter with $`c\ne0`$, $`4A^3+27B^2\ne0`$, and $`4A^3+27(B-c^2)^2\ne0`$, the cover gives a Prym threefold of polarization type $`(1,1,3)`$ and a normal theta surface with one simple elliptic singularity. Its intersection complex has Euler characteristic $`7`$ and full convolution Tannaka pair $`(G_2,V_7)`$. Section 8 proves the extension from general parameters by a simultaneous resolution and nearby cycles. The example $`y^2=x^3+2`$, $`w^3=y-1`$ is defined over $`\mathbf Q`$.
 
 Manuscript source corrected October 21, 2026 (structural-pencil argument). The revised PDF and its checksums have been rebuilt from the authoritative source; external mathematical peer review is still pending.
 
