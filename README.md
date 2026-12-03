@@ -20,6 +20,10 @@ Manuscript source corrected October 21, 2026 (structural-pencil argument). The r
 - [Latest manuscript PDF (`main`)](output/pdf/Litt_Problem_13_G2.pdf)
 - [Complete LaTeX source](Litt_Problem_13_G2_complete.tex)
 
+## Supplement
+
+- [Isogeny images of the G₂ and F₄ surfaces](supplements/principal-isogeny/): the principally polarized realizations, with PDF and LaTeX source.
+
 ## Exact checks
 
 The pair-incidence splitting is proved intrinsically in Section 4 from the cyclic cubic norm. Appendix A records the remaining exact characteristic-zero and finite-field checks for the residual octic and the admissible specialization, including the reductions, remainders, and Bézout identities needed for independent verification.
