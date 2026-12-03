@@ -69,3 +69,11 @@ jobs:
             printf 'Tracked and rebuilt PDF match: %s\n' "$1"
           }
           compare_pdf 'output/pdf/Litt_Problem_13_G2.pdf' 'build-a/paper.pdf'
+      - name: Retain the fresh PDF even if comparison fails
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-manuscript
+          path: build-a/paper.pdf
+          if-no-files-found: ignore
+          retention-days: 14
