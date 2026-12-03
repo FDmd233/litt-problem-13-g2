@@ -41,7 +41,7 @@ jobs:
           for dir in build-a build-b; do
             mkdir -p "$dir"
             for pass in 1 2 3; do
-              pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$dir" -jobname=paper Litt_Problem_13_G2_complete.tex
+              pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$dir" -jobname=paper "\pdftrailerid{${GITHUB_SHA}}\input{Litt_Problem_13_G2_complete.tex}"
             done
             ! grep -E 'Citation .+ undefined|Reference .+ undefined|There were undefined references|Undefined control sequence|Missing character:' "$dir/paper.log"
           done
