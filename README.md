@@ -17,7 +17,7 @@ Manuscript source corrected October 21, 2026 (structural-pencil argument). The r
 
 ## Manuscript
 
-- [PDF](output/pdf/Litt_Problem_13_G2.pdf)
+- [Latest manuscript PDF (`main`)](output/pdf/Litt_Problem_13_G2.pdf)
 - [Complete LaTeX source](Litt_Problem_13_G2_complete.tex)
 
 ## Exact checks
@@ -41,7 +41,9 @@ The resulting PDF is written to `output/pdf/Litt_Problem_13_G2.pdf`. `SHA256SUMS
 
 ## Releases
 
-- [Current corrected release: v2.1.0](https://github.com/FDmd233/litt-problem-13-g2/releases/tag/v2.1.0) — snapshot PDF, complete LaTeX source, and portable SHA-256 checksums.
+The PDF and complete TeX on `main` include revisions made after `v2.1.0`.
+
+- [Archived release snapshot: v2.1.0](https://github.com/FDmd233/litt-problem-13-g2/releases/tag/v2.1.0) — snapshot PDF, complete LaTeX source, and portable SHA-256 checksums.
 - [Previous release: v2.0.0](https://github.com/FDmd233/litt-problem-13-g2/releases/tag/v2.0.0).
 - [Earlier release: v1.3.0](https://github.com/FDmd233/litt-problem-13-g2/releases/tag/v1.3.0).
 
