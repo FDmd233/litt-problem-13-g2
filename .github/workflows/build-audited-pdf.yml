@@ -51,3 +51,21 @@ jobs:
           cmp build-a/paper.pdf build-b/paper.pdf
           pdfinfo build-a/paper.pdf
           git diff --exit-code -- Litt_Problem_13_G2_complete.tex SHA256SUMS.txt output/pdf/Litt_Problem_13_G2.pdf
+      - name: Compare the committed PDF with the rebuild
+        shell: bash
+        run: |
+          set -euo pipefail
+          comparison=$(mktemp -d)
+          trap 'rm -rf "$comparison"' EXIT
+          compare_pdf() {
+            pdftotext -layout "$1" "$comparison/tracked.txt"
+            pdftotext -layout "$2" "$comparison/rebuilt.txt"
+            diff -u "$comparison/tracked.txt" "$comparison/rebuilt.txt"
+            mkdir -p "$comparison/tracked" "$comparison/rebuilt"
+            pdftoppm -r 96 -gray -aa no -aaVector no "$1" "$comparison/tracked/page"
+            pdftoppm -r 96 -gray -aa no -aaVector no "$2" "$comparison/rebuilt/page"
+            diff -qr "$comparison/tracked" "$comparison/rebuilt"
+            rm -r "$comparison/tracked" "$comparison/rebuilt"
+            printf 'Tracked and rebuilt PDF match: %s\n' "$1"
+          }
+          compare_pdf 'output/pdf/Litt_Problem_13_G2.pdf' 'build-a/paper.pdf'
